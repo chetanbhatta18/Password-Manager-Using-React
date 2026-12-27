@@ -1,0 +1,92 @@
+import React, { useState, useEffect } from 'react'
+
+const Manager = () => {
+  const [Password, setPassword] = useState({ url: "", password: "", username: "" })
+  const [PasswordArray, setPasswordArray] = useState([])
+  useEffect(() => {
+    if (localStorage.getItem("Passwords")) {
+      setPasswordArray(JSON.parse(localStorage.getItem("Passwords")))
+    }
+  }, [])
+
+  const showPassword = (e) => {
+    if (e.target.src.includes("/eye.png")) {
+      e.target.src = "/eyecross.png";
+    }
+    else {
+      e.target.src = "/eye.png";
+    }
+  }
+  const handleChange = (e) => {
+    setPassword({ ...Password, [e.target.name]: e.target.value })
+  }
+  const savePassword = (e) => {
+    setPasswordArray([...PasswordArray, Password])
+    localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, Password]))
+    setPassword({ url: "", password: "", username: "" })
+  }
+
+
+
+  return (
+    <div className=' min-h-[83vh] '>
+      <div className="absolute top-0 z-[-2] h-screen w-[99%] rotate-180 transform bg-green-100 bg-[radial-gradient(60%_120%_at_50%_50%,hsla(0,0%,100%,0)_0,rgba(252,205,238,.5)_100%)]"></div>
+
+      <div className='w-[75%]  m-auto pt-7'>
+        <div className=' py-3'>
+          <div className=' flex flex-col items-center pb-4 '>
+            <div className='font-bold text-4xl'>
+              <span className='text-green-600 px-1'>&lt;</span>
+              Pass
+              <span className='text-green-600 px-1'>OP/&gt;</span>
+            </div>
+            <p className='font-semibold '>Your own Password Manager</p>
+          </div>
+          <div className='py-3 px-3  flex flex-col gap-7 justify-center items-center '>
+            <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.url} name={"url"} type="text" placeholder='Enter Website URL' />
+            <div className='flex  justify-between w-full '>
+              <input className='px-3 py-1 border-2 rounded-full w-[77%] border-green-400 ' onChange={handleChange} value={Password.username} name={'username'} type="text" placeholder='Enter Username' />
+              <div className='relative '>
+                <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.password} name={"password"} type="text" placeholder='Enter Password' />
+                <img src="/eye.png" width={25} className='absolute right-2 top-1.5 cursor-pointer z-10 ' onClick={showPassword} alt="" />
+              </div>
+            </div>
+            <button onClick={savePassword} className='border-2 bg-green-400 cursor-pointer rounded-full flex gap-1 items-center py-2 px-6 '>
+              <lord-icon
+                src="https://cdn.lordicon.com/jgnvfzqg.json"
+                trigger="hover" >
+              </lord-icon>
+              Add Password
+            </button>
+          </div>
+        </div>
+
+        <h1 className='font-bold text-2xl px-4 py-1 '>Your Passwords</h1>
+        {PasswordArray.length===0?<div className='px-4 font-semibold text-xl text-center'>No Passwords to Show</div>:<table className="table-auto w-full rounded-md overflow-hidden mb-10">
+          <thead className='bg-green-800 text-white'>
+            <tr>
+              <th className='py-2'>Site</th>
+              <th className='py-2'>Username</th>
+              <th className='py-2'>Password</th>
+            </tr>
+          </thead>
+          <tbody className='bg-green-100'>
+            {PasswordArray.map((item)=>{
+             return <tr>
+              <td className='text-center py-1.5'>{item.url} </td>
+              <td className='text-center py-1.5'>{item.username} </td>
+              <td className='text-center py-1.5'>{item.password}</td>
+            </tr>
+
+            })}
+          </tbody>
+        </table>
+        
+        }
+
+      </div>
+    </div>
+  )
+}
+
+export default Manager
