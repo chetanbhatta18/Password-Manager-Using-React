@@ -1,8 +1,11 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
+import { ToastContainer, toast } from 'react-toastify';
+import { v4 as uuidv4 } from 'uuid';
 
 const Manager = () => {
   const [Password, setPassword] = useState({ url: "", password: "", username: "" })
   const [PasswordArray, setPasswordArray] = useState([])
+  const [passVisible, setpassVisible] = useState("password");
   useEffect(() => {
     if (localStorage.getItem("Passwords")) {
       setPasswordArray(JSON.parse(localStorage.getItem("Passwords")))
@@ -10,21 +13,43 @@ const Manager = () => {
   }, [])
 
   const showPassword = (e) => {
-    if (e.target.src.includes("/eye.png")) {
-      e.target.src = "/eyecross.png";
+    if (e.target.src.includes("/eyecross.png")) {
+      e.target.src = "/eye.png";
+      setpassVisible("text")
     }
     else {
-      e.target.src = "/eye.png";
+      e.target.src = "/eyecross.png";
+      setpassVisible("password")
     }
   }
   const handleChange = (e) => {
     setPassword({ ...Password, [e.target.name]: e.target.value })
+
   }
   const savePassword = (e) => {
-    setPasswordArray([...PasswordArray, Password])
-    localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, Password]))
+    setPasswordArray([...PasswordArray, { ...Password, id: uuidv4() }])
+    localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, { ...Password, id: uuidv4() }]))
     setPassword({ url: "", password: "", username: "" })
   }
+  const copyPassword = (text) => {
+    toast("Copied to Clipboard");
+    navigator.clipboard.writeText(text)
+  }
+
+  const handleEdit = (id) => {
+    let editArray=PasswordArray.filter((item)=>item.id===id)
+    setPassword(editArray[0])
+    let deleteArray=PasswordArray.filter((item)=>item.id!==id)
+    setPasswordArray(deleteArray)
+    localStorage.setItem("Passwords",JSON.stringify(deleteArray))
+  }
+
+  const handleDelete = (id) => {
+    let deleteArray=PasswordArray.filter((item)=>item.id!==id)
+    setPasswordArray(deleteArray)
+    localStorage.setItem("Passwords",JSON.stringify(deleteArray))
+  }
+
 
 
 
@@ -47,8 +72,8 @@ const Manager = () => {
             <div className='flex  justify-between w-full '>
               <input className='px-3 py-1 border-2 rounded-full w-[77%] border-green-400 ' onChange={handleChange} value={Password.username} name={'username'} type="text" placeholder='Enter Username' />
               <div className='relative '>
-                <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.password} name={"password"} type="text" placeholder='Enter Password' />
-                <img src="/eye.png" width={25} className='absolute right-2 top-1.5 cursor-pointer z-10 ' onClick={showPassword} alt="" />
+                <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.password} name={"password"} type={passVisible} placeholder='Enter Password' />
+                <img src="/eyecross.png" width={25} className='absolute right-2 top-1.5 cursor-pointer z-10 ' onClick={showPassword} alt="" />
               </div>
             </div>
             <button onClick={savePassword} className='border-2 bg-green-400 cursor-pointer rounded-full flex gap-1 items-center py-2 px-6 '>
@@ -62,26 +87,78 @@ const Manager = () => {
         </div>
 
         <h1 className='font-bold text-2xl px-4 py-1 '>Your Passwords</h1>
-        {PasswordArray.length===0?<div className='px-4 font-semibold text-xl text-center'>No Passwords to Show</div>:<table className="table-auto w-full rounded-md overflow-hidden mb-10">
+        {PasswordArray.length === 0 ? <div className='px-4 font-semibold text-xl text-center'>No Passwords to Show</div> : <table className="table-auto w-full rounded-md overflow-hidden mb-10">
           <thead className='bg-green-800 text-white'>
             <tr>
               <th className='py-2'>Site</th>
               <th className='py-2'>Username</th>
               <th className='py-2'>Password</th>
+              <th className='py-2'>Actions</th>
             </tr>
           </thead>
           <tbody className='bg-green-100'>
-            {PasswordArray.map((item)=>{
-             return <tr>
-              <td className='text-center py-1.5'>{item.url} </td>
-              <td className='text-center py-1.5'>{item.username} </td>
-              <td className='text-center py-1.5'>{item.password}</td>
-            </tr>
+            {PasswordArray.map((item) => {
+              return <tr key={item.id}>
+                <td className='text-center py-1.5'>
+                  <div className=' flex justify-center items-center gap-1'>
+                    {item.url}
+                    <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.url) }} >
+                      <lord-icon
+                        style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                        src="https://cdn.lordicon.com/iykgtsbt.json"
+                        trigger="hover" >
+                      </lord-icon>
+                    </div>
+                    <ToastContainer />
+                  </div>
+                </td>
+                <td className='text-center py-1.5'>
+                  <div className=' flex justify-center items-center gap-1'>
+                    {item.username}
+                    <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.username) }} >
+                      <lord-icon
+                        style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                        src="https://cdn.lordicon.com/iykgtsbt.json"
+                        trigger="hover" >
+                      </lord-icon>
+                    </div>
+                  </div>
+                </td>
+                <td className='text-center py-1.5'>
+                  <div className=' flex justify-center items-center gap-1'>
+                    {item.password}
+                    <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.password) }} >
+                      <lord-icon
+                        style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
+                        src="https://cdn.lordicon.com/iykgtsbt.json"
+                        trigger="hover" >
+                      </lord-icon>
+                    </div>
+                  </div>
+                </td>
+                <td className='text-center py-1.5'>
+                  <span className='cursor-pointer mx-1' onClick={() => { handleEdit(item.id) }}>
+                    <lord-icon
+                      src="https://cdn.lordicon.com/gwlusjdu.json"
+                      trigger="hover"
+                      style={{ "width": "25px", "height": "25px" }}>
+                    </lord-icon>
+                  </span>
+                  <span className='cursor-pointer mx-1' onClick={() => { handleDelete(item.id) }}>
+                    <lord-icon
+                      src="https://cdn.lordicon.com/skkahier.json"
+                      trigger="hover"
+                      style={{ "width": "25px", "height": "25px" }}>
+                    </lord-icon>
+                  </span>
+                </td>
+
+              </tr>
 
             })}
           </tbody>
         </table>
-        
+
         }
 
       </div>
