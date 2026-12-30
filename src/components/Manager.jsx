@@ -28,7 +28,7 @@ const Manager = () => {
   }
   const savePassword = (e) => {
     if(Password.url.length>=3 && Password.username.length>=3 && Password.password.length>=3){
-      toast("Password Saved Successfully !!!");
+      toast("Password Saved !!!");
       setPasswordArray([...PasswordArray, { ...Password, id: uuidv4() }])
       localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, { ...Password, id: uuidv4() }]))
       setPassword({ url: "", password: "", username: "" })
@@ -51,7 +51,7 @@ const Manager = () => {
   }
 
   const handleDelete = (id) => {
-    let c=confirm("DO you really want to delete this Password?")
+    let c=confirm("Do you really want to delete this Password?")
     if(c){
     toast("Password Deleted !!!");
     let deleteArray = PasswordArray.filter((item) => item.id !== id)
