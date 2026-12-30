@@ -4,6 +4,7 @@ import { v4 as uuidv4 } from 'uuid';
 
 const Manager = () => {
   const [Password, setPassword] = useState({ url: "", password: "", username: "" })
+  const [showPass, setshowPass] = useState(false)
   const [PasswordArray, setPasswordArray] = useState([])
   const [passVisible, setpassVisible] = useState("password");
   useEffect(() => {
@@ -29,8 +30,8 @@ const Manager = () => {
   const savePassword = (e) => {
     if(Password.url.length>=3 && Password.username.length>=3 && Password.password.length>=3){
       toast("Password Saved !!!");
-      setPasswordArray([...PasswordArray, { ...Password, id: uuidv4() }])
-      localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, { ...Password, id: uuidv4() }]))
+      setPasswordArray([...PasswordArray, { ...Password, id: uuidv4() ,visibility:false}])
+      localStorage.setItem("Passwords", JSON.stringify([...PasswordArray, { ...Password, id: uuidv4(),visibility:false }]))
       setPassword({ url: "", password: "", username: "" })
     }
     else{
@@ -66,7 +67,20 @@ const Manager = () => {
     ? url
     : `https://${url}`;
 
-
+  const handleClickPassword=(e,id) => {
+    let temparray=PasswordArray.filter((item)=>{return item.id===id})
+    if (e.target.src.includes("/eyecross.png")) {
+      e.target.src = "/eye.png";
+      setshowPass(true)
+      temparray[0].visibility=true
+    }
+    else {
+      e.target.src = "/eyecross.png";
+      setshowPass(false)
+      temparray[0].visibility=false;
+    }
+  }
+  
 
   return (
     <>
@@ -143,7 +157,8 @@ const Manager = () => {
                   </td>
                   <td className='text-center py-1.5'>
                     <div className=' flex justify-center items-center gap-1'>
-                      <span className="break-all min-w-0">{item.password}</span>
+                      <span className="break-all min-w-0">{item.visibility?item.password:"*".repeat(item.password.length)}</span>
+                      <div className='px-1 cursor-pointer' ><img onClick={(e)=>{handleClickPassword(e,item.id)}} src="/eyecross.png" height={20} width={20} alt="" /></div>
                       <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.password) }} >
                         <lord-icon
                           style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
