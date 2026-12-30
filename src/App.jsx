@@ -9,9 +9,11 @@ function App() {
 
   return (
     <>
+     <div className='bg-[#e2f3e9]'>
     <Navbar/>
     <Manager/>
     <Footer/>
+    </div>
     </>
   )
 }

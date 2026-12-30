@@ -60,6 +60,11 @@ const Manager = () => {
     }
   }
 
+  // getfullurl is used to get the full url for the site so that on clicking it opens the site in new tab
+  const getFullUrl = (url) =>
+  url.startsWith("http://") || url.startsWith("https://")
+    ? url
+    : `https://${url}`;
 
 
 
@@ -67,8 +72,7 @@ const Manager = () => {
     <>
       <ToastContainer />
       <div className=' min-h-[83vh] '>
-        <div className="absolute top-0 z-[-2] h-screen w-[99%] rotate-180 transform bg-green-100 bg-[radial-gradient(60%_120%_at_50%_50%,hsla(0,0%,100%,0)_0,rgba(252,205,238,.5)_100%)]"></div>
-
+       
         <div className='w-[75%]  m-auto pt-7'>
           <div className=' py-3'>
             <div className=' flex flex-col items-center pb-4 '>
@@ -81,25 +85,25 @@ const Manager = () => {
             </div>
             <div className='py-3 px-3  flex flex-col gap-7 justify-center items-center '>
               <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.url} name={"url"} type="text" placeholder='Enter Website URL' />
-              <div className='flex  justify-between w-full '>
-                <input className='px-3 py-1 border-2 rounded-full w-[77%] border-green-400 ' onChange={handleChange} value={Password.username} name={'username'} type="text" placeholder='Enter Username' />
-                <div className='relative '>
-                  <input className='px-3 py-1 border-2 rounded-full w-full border-green-400 ' onChange={handleChange} value={Password.password} name={"password"} type={passVisible} placeholder='Enter Password' />
+              <div className='  flex max-[700px]:flex-col gap-1  min-[700px]:justify-between w-full'>
+                <input className='px-3 py-1 border-2 max-[700px]:w-full rounded-full w-[55%] border-green-400 ' onChange={handleChange} value={Password.username} name={'username'} type="text" placeholder='Enter Username' />
+                <div className='relative w-[44%] max-[700px]:w-full '>
+                  <input className='px-3 py-1 border-2 rounded-full w-full max-[700px]:w-full border-green-400 ' onChange={handleChange} value={Password.password} name={"password"} type={passVisible} placeholder='Enter Password' />
                   <img src="/eyecross.png" width={25} className='absolute right-2 top-1.5 cursor-pointer z-10 ' onClick={showPassword} alt="" />
                 </div>
               </div>
-              <button onClick={savePassword} className='border-2 bg-green-400 cursor-pointer rounded-full flex gap-1 items-center py-2 px-6 '>
+              <button onClick={savePassword} className='border-2 bg-green-400 cursor-pointer rounded-full flex gap-1 items-center py-1 px-6 min-[350px]:py-2 min-[350px]:px-8 min-[350px]:text-3xl font-semibold '>
                 <lord-icon
                   src="https://cdn.lordicon.com/jgnvfzqg.json"
                   trigger="hover" >
                 </lord-icon>
-                Add Password
+                Save
               </button>
             </div>
           </div>
 
           <h1 className='font-bold text-2xl px-4 py-1 '>Your Passwords</h1>
-          {PasswordArray.length === 0 ? <div className='px-4 font-semibold text-xl text-center'>No Passwords to Show</div> : <table className="table-auto w-full rounded-md overflow-hidden mb-10">
+          {PasswordArray.length === 0 ? <div className='px-4 font-semibold text-xl text-center'>No Passwords to Show</div> : <table className="table-auto w-full text-xs sm:text-base rounded-md overflow-hidden mb-10">
             <thead className='bg-green-800 text-white'>
               <tr>
                 <th className='py-2'>Site</th>
@@ -113,8 +117,7 @@ const Manager = () => {
                 return <tr key={item.id}>
                   <td className='text-center py-1.5'>
                     <div className=' flex justify-center items-center gap-1'>
-                      {console.log(item.url)}
-                      <a href={item.url} target="_blank">{item.url}</a>
+                      <a href={getFullUrl(item.url)} className='break-all min-w-0' target="_blank">{item.url}</a>
                       <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.url) }} >
                         <lord-icon
                           style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
@@ -128,7 +131,7 @@ const Manager = () => {
                   <td className='text-center py-1.5'>
                     <div className=' flex justify-center items-center gap-1'>
                       
-                      {item.username}
+                      <span className="break-all min-w-0">{item.username}</span>
                       <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.username) }} >
                         <lord-icon
                           style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
@@ -140,7 +143,7 @@ const Manager = () => {
                   </td>
                   <td className='text-center py-1.5'>
                     <div className=' flex justify-center items-center gap-1'>
-                      {item.password}
+                      <span className="break-all min-w-0">{item.password}</span>
                       <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.password) }} >
                         <lord-icon
                           style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
@@ -172,7 +175,7 @@ const Manager = () => {
               })}
             </tbody>
           </table>
-
+          
           }
 
         </div>

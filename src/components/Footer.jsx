@@ -2,7 +2,7 @@ import React from 'react'
 
 const Footer = () => {
   return (
-    <div className='bg-slate-800 flex flex-col justify-center items-center gap-1 py-1 '>
+    <div className='bg-slate-800 flex flex-col justify-center items-center gap-1 py-1  '>
         <div className='font-semibold text-white'>
         <span className='text-green-600 px-1'>&lt;</span>
         Pass
@@ -15,6 +15,7 @@ const Footer = () => {
         </div>
       
     </div>
+    
   )
 }
 
