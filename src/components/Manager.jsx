@@ -67,20 +67,14 @@ const Manager = () => {
     ? url
     : `https://${url}`;
 
-  const handleClickPassword=(e,id) => {
-    let temparray=PasswordArray.filter((item)=>{return item.id===id})
-    if (e.target.src.includes("/eyecross.png")) {
-      e.target.src = "/eye.png";
-      setshowPass(true)
-      temparray[0].visibility=true
-    }
-    else {
-      e.target.src = "/eyecross.png";
-      setshowPass(false)
-      temparray[0].visibility=false;
-    }
-  }
   
+  const toggleVisibility = (id) => {
+  setPasswordArray(prev =>
+    prev.map(item =>
+      item.id === id ? { ...item, visibility: !item.visibility } : item
+    )
+  )
+}
 
   return (
     <>
@@ -158,7 +152,7 @@ const Manager = () => {
                   <td className='text-center py-1.5'>
                     <div className=' flex justify-center items-center gap-1'>
                       <span className="break-all min-w-0">{item.visibility?item.password:"*".repeat(item.password.length)}</span>
-                      <div className='px-1 cursor-pointer' ><img onClick={(e)=>{handleClickPassword(e,item.id)}} src="/eyecross.png" height={20} width={20} alt="" /></div>
+                      <div className='px-1 cursor-pointer' ><img onClick={(e)=>{toggleVisibility(item.id)}} src={item.visibility?"/eye.png":"/eyecross.png"} height={20} width={20} alt="" /></div>
                       <div className='lordiconcopy size-7  cursor-pointer' onClick={() => { copyPassword(item.password) }} >
                         <lord-icon
                           style={{ "width": "30px", "height": "30px", "paddingTop": "3px", "paddingLeft": "3px" }}
